@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniquindio.poo.empresaseguridad.ViewController.NovedadesViewController"
+      spacing="20" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="📋 GESTIÓN DE NOVEDADES" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Filtros y botones -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="cboTipoNovedad" promptText="Todos" prefWidth="200">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="TODOS"/>
+                    <String fx:value="ASIGNACION_PERSONAL"/>
+                    <String fx:value="DESASIGNACION_PERSONAL"/>
+                    <String fx:value="CAMBIO_ESTADO_SERVICIO"/>
+                    <String fx:value="OTRO"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Desde:"/>
+        <DatePicker fx:id="dpDesde" promptText="Fecha inicio" prefWidth="150"/>
+
+        <Label text="Hasta:"/>
+        <DatePicker fx:id="dpHasta" promptText="Fecha fin" prefWidth="150"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnFiltrar" text="🔍 Filtrar" onAction="#filtrarNovedades"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+
+        <Button text="➕ Nueva Novedad" onAction="#onNuevaNovedadClick"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <!-- Tabla de novedades -->
+    <TableView fx:id="tableNovedades" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFecha" text="Fecha/Hora" prefWidth="150"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="200"/>
+            <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="300"/>
+            <TableColumn fx:id="colResponsable" text="Responsable" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <!-- Footer -->
+    <HBox spacing="30" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+        <VBox>
+            <Label text="Total Novedades" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalNovedades" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+    </HBox>
+
+</VBox>
+

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniquindio.poo.empresaseguridad.ViewController.EquiposViewController"
+      spacing="20" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="📦 GESTIÓN DE EQUIPOS" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Filtros y botones -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Estado:"/>
+        <ComboBox fx:id="cboEstadoEquipo" promptText="Todos" prefWidth="150">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="TODOS"/>
+                    <String fx:value="EXCELENTE"/>
+                    <String fx:value="INTERMEDIO"/>
+                    <String fx:value="DETERIORADO"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="cboTipoEquipo" promptText="Todos" prefWidth="150">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="TODOS"/>
+                    <String fx:value="RADIO"/>
+                    <String fx:value="ARMA"/>
+                    <String fx:value="VEHICULO"/>
+                    <String fx:value="UNIFORME"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="➕ Nuevo Equipo" onAction="#onNuevoEquipoClick"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+
+        <Button text="🗑️ Eliminar" onAction="#onEliminarEquipoClick"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <!-- Tabla de equipos -->
+    <TableView fx:id="tableEquipos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="150"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="150"/>
+            <TableColumn fx:id="colValor" text="Valor Reposición" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <!-- Footer -->
+    <HBox spacing="30" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+        <VBox>
+            <Label text="Total Equipos" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalEquipos" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+        <Separator orientation="VERTICAL"/>
+        <VBox>
+            <Label text="Equipos Disponibles" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblEquiposDisponibles" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+        </VBox>
+    </HBox>
+
+</VBox>
+

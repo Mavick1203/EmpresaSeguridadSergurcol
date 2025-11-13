@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Archivo actualizado: Controlador corregido y FXCollections importado -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniquindio.poo.empresaseguridad.ViewController.ServiciosViewController"
+      spacing="20" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="🔐 GESTIÓN DE SERVICIOS" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Filtros y botones -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Estado:"/>
+        <ComboBox fx:id="cboEstadoServicio" promptText="Todos" prefWidth="150">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="TODOS"/>
+                    <String fx:value="ACTIVO"/>
+                    <String fx:value="SUSPENDIDO"/>
+                    <String fx:value="FINALIZADO"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnNuevoServicio" text="➕ Nuevo Servicio" onAction="#onNuevoServicioClick"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+
+        <Button fx:id="btnVerDetalles" text="👁️ Ver Detalles" onAction="#onVerDetallesClick"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+
+        <Button fx:id="btnEliminarServicio" text="🗑️ Eliminar" onAction="#onEliminarServicioClick"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <!-- Tabla de servicios -->
+    <TableView fx:id="tableServicios" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="120"/>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200"/>
+            <TableColumn fx:id="colTipo" text="Tipo Servicio" prefWidth="150"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+            <TableColumn fx:id="colTarifa" text="Tarifa Mensual" prefWidth="120"/>
+            <TableColumn fx:id="colPersonal" text="Personal" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <!-- Footer -->
+    <HBox spacing="30" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+        <VBox>
+            <Label text="Servicios Activos" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblServiciosActivos" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+        </VBox>
+        <Separator orientation="VERTICAL"/>
+        <VBox>
+            <Label text="Costo Total Mensual" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblCostoTotal" text="0.00" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+        </VBox>
+    </HBox>
+
+</VBox>

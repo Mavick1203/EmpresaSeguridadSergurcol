@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Archivo actualizado: Controlador corregido y estructura completada -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.poo.empresaseguridad.ViewController.MainViewController"
+            prefHeight="700.0" prefWidth="1200.0"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- TOP: Header -->
+    <top>
+        <VBox style="-fx-background-color: linear-gradient(to right, #1e3c72, #2a5298); -fx-padding: 20;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="🛡️" style="-fx-font-size: 32;"/>
+                <VBox>
+                    <Label text="SEGURCOL S.A." style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Sistema de Gestión de Servicios de Seguridad" style="-fx-font-size: 12; -fx-text-fill: #ccc;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- LEFT: Menu -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 2, 0);">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="MENÚ PRINCIPAL" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+            <Separator/>
+
+            <!-- Botones del menú -->
+            <Button fx:id="btnEmpleados" text="👤 Empleados" onAction="#onEmpleadosClick"
+                    style="-fx-background-color: tra
+                    nsparent; -fx-text-fill: #333; -fx-font-size: 13; -fx-alignment: CENTER_LEFT; -fx-padding: 10; -fx-cursor: hand;"
+                    prefWidth="180"/>
+
+            <Button fx:id="btnServicios" text="🔐 Servicios" onAction="#onServiciosClick"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 13; -fx-alignment: CENTER_LEFT; -fx-padding: 10; -fx-cursor: hand;"
+                    prefWidth="180"/>
+
+            <Button fx:id="btnEquipos" text="📦 Equipos" onAction="#onEquiposClick"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 13; -fx-alignment: CENTER_LEFT; -fx-padding: 10; -fx-cursor: hand;"
+                    prefWidth="180"/>
+
+            <Button fx:id="btnAsignaciones" text="🔗 Asignaciones" onAction="#onAsignacionesClick"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 13; -fx-alignment: CENTER_LEFT; -fx-padding: 10; -fx-cursor: hand;"
+                    prefWidth="180"/>
+
+            <Button fx:id="btnReportes" text="📊 Reportes" onAction="#onReportesClick"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 13; -fx-alignment: CENTER_LEFT; -fx-padding: 10; -fx-cursor: hand;"
+                    prefWidth="180"/>
+
+            <Button fx:id="btnNovedades" text="📋 Novedades" onAction="#onNovedadesClick"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 13; -fx-alignment: CENTER_LEFT; -fx-padding: 10; -fx-cursor: hand;"
+                    prefWidth="180"/>
+
+            <Separator/>
+
+            <Button fx:id="btnSalir" text="🚪 Salir" onAction="#onSalirClick"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-padding: 10; -fx-background-radius: 5; -fx-cursor: hand;"
+                    prefWidth="180"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER: Contenedor dinámico -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+            <VBox alignment="CENTER" spacing="20">
+                <Label text="👋 Bienvenido a SEGURCOL S.A." style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+                <Label text="Seleccione una opción del menú para comenzar" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

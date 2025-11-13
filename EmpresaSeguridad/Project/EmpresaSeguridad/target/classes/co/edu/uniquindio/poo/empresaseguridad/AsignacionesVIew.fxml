@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniquindio.poo.empresaseguridad.ViewController.AsignacionesViewController"
+      spacing="20" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="🔗 ASIGNACIÓN DE PERSONAL" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Selectores -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="Servicio:"/>
+            <ComboBox fx:id="cboServicio" promptText="Seleccione servicio..." prefWidth="300"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Empleado:"/>
+            <ComboBox fx:id="cboEmpleado" promptText="Seleccione empleado..." prefWidth="300"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnAsignar" text="➕ Asignar" onAction="#onAsignarClick"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <!-- Contenido principal -->
+    <HBox spacing="20" HBox.hgrow="ALWAYS">
+        <!-- Tabla de personal asignado -->
+        <VBox VBox.vgrow="ALWAYS" spacing="10">
+            <Label text="Personal Asignado" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <TableView fx:id="tablePersonalAsignado" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="200"/>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Detalles del servicio -->
+        <VBox spacing="10" prefWidth="300">
+            <Label text="Detalles del Servicio" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <TextArea fx:id="txtDetalles" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                      style="-fx-font-family: 'Courier New'; -fx-font-size: 12;"/>
+        </VBox>
+    </HBox>
+
+</VBox>
+

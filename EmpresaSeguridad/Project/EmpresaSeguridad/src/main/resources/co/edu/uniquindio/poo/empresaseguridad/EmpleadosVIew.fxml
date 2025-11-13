@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Archivo actualizado: Controlador corregido y FXCollections importado -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniquindio.poo.empresaseguridad.ViewController.EmpleadosViewController"
+      spacing="20" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="👤 GESTIÓN DE EMPLEADOS" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Filtros y botones -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="cboTipoEmpleado" promptText="Todos" prefWidth="150">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="TODOS"/>
+                    <String fx:value="VIGILANTE"/>
+                    <String fx:value="SUPERVISOR"/>
+                    <String fx:value="OPERADOR"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnNuevoEmpleado" text="➕ Nuevo Empleado" onAction="#onNuevoEmpleadoClick"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+
+        <Button fx:id="btnEliminarEmpleado" text="🗑️ Eliminar" onAction="#onEliminarEmpleadoClick"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <!-- Tabla de empleados -->
+    <TableView fx:id="tableEmpleados" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="200"/>
+            <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="150"/>
+            <TableColumn fx:id="colTurno" text="Turno" prefWidth="100"/>
+            <TableColumn fx:id="colSalario" text="Salario Base" prefWidth="120"/>
+            <TableColumn fx:id="colEquipos" text="Equipos" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <!-- Footer con estadísticas -->
+    <HBox spacing="30" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+        <VBox>
+            <Label text="Total Empleados" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalEmpleados" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+        <Separator orientation="VERTICAL"/>
+        <VBox>
+            <Label text="Vigilantes" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalVigilantes" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+        </VBox>
+        <VBox>
+            <Label text="Supervisores" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalSupervisores" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #9b59b6;"/>
+        </VBox>
+        <VBox>
+            <Label text="Operadores" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalOperadores" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+        </VBox>
+    </HBox>
+
+</VBox>
